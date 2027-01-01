@@ -16,9 +16,11 @@ def predict_url(url):
     predicted_class = label_encoder.inverse_transform(prediction)[0]
     return predicted_class
 
-url = "https://www.google.com"
+test_urls = [
+    "https://www.google.com",
+    "https://www.wikipedia.org",
+    "http://example.com"
+]
 
-result = predict_url(url)
-
-print("URL:", url)
-print("Predicted Category:", result)
+for url in test_urls:
+    print(url, ":", predict_url(url))
